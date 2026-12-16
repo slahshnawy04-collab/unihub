@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniHub – University Student Hub</title>
+  <meta name="description" content="UniHub is a university student platform for study groups, shared resources, lost & found, and campus events." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🎓</div>
+        <div>
+          <strong>UniHub</strong>
+          <span>University Student Hub</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="dashboard"><span class="nav-icon">🏠</span> Dashboard</button>
+        <button class="nav-link" data-nav="groups"><span class="nav-icon">👥</span> Study Groups <span class="nav-badge" id="badge-groups"></span></button>
+        <button class="nav-link" data-nav="resources"><span class="nav-icon">📚</span> Resources <span class="nav-badge" id="badge-resources"></span></button>
+        <button class="nav-link" data-nav="lostfound"><span class="nav-icon">🔎</span> Lost &amp; Found <span class="nav-badge" id="badge-lostfound"></span></button>
+        <button class="nav-link" data-nav="events"><span class="nav-icon">📅</span> Events <span class="nav-badge" id="badge-events"></span></button>
+        <button class="nav-link" data-nav="profile"><span class="nav-icon">👤</span> My Profile</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <h4>Semester progress</h4>
+        <div class="progress"><div class="progress-bar" id="semester-bar"></div></div>
+        <p id="semester-text">Week 9 of 14 · Keep it up!</p>
+      </div>
+
+      <button class="reset-link" id="reset-data" type="button">↺ Reset demo data</button>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+        <div class="topbar-search">
+          <span aria-hidden="true">🔍</span>
+          <input id="global-search" type="search" placeholder="Search groups, resources, items, events…" aria-label="Global search" />
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="notify-btn" aria-label="Notifications" title="Notifications">🔔<span class="dot" id="notify-dot"></span></button>
+          <button class="user-chip" data-nav="profile" title="Open profile">
+            <span class="avatar" id="top-avatar">AS</span>
+            <span class="user-chip-text"><strong id="top-name">Ahmed Samy</strong><small id="top-sub">Computer Science · Year 3</small></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div>
+            <p class="eyebrow" id="hero-date"></p>
+            <h1 id="hero-title">Welcome back 👋</h1>
+            <p id="hero-sub"></p>
+            <div class="hero-actions">
+              <button class="btn btn-light" data-nav="groups">Find a study group</button>
+              <button class="btn btn-ghost-light" data-nav="events">Browse events</button>
+            </div>
+          </div>
+          <div class="hero-orb" aria-hidden="true">🎓</div>
+        </div>
+
+        <div class="stats-grid" id="stats-grid"></div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-head"><h3>Recent activity</h3></div>
+            <ul class="activity-list" id="activity-list"></ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Upcoming events</h3><button class="link-btn" data-nav="events">View all →</button></div>
+            <ul class="mini-list" id="upcoming-list"></ul>
+          </div>
+        </div>
+
+        <h3 class="section-title">Quick access</h3>
+        <div class="quick-grid">
+          <button class="quick-card" data-nav="groups"><span>👥</span><strong>Study Groups</strong><small>Join classmates and study together</small></button>
+          <button class="quick-card" data-nav="resources"><span>📚</span><strong>Resources</strong><small>Notes, slides and past exams</small></button>
+          <button class="quick-card" data-nav="lostfound"><span>🔎</span><strong>Lost &amp; Found</strong><small>Report or find lost items</small></button>
+          <button class="quick-card" data-nav="events"><span>📅</span><strong>Events</strong><small>Workshops, talks and clubs</small></button>
+          <button class="quick-card" data-nav="profile"><span>👤</span><strong>My Profile</strong><small>Your student information</small></button>
+        </div>
+      </section>
+
+      <!-- ===== STUDY GROUPS ===== -->
+      <section class="page" id="page-groups">
+        <div class="page-head">
+          <div><h2>Study Groups</h2><p>Find classmates, join a group, or start your own.</p></div>
+          <button class="btn btn-primary" data-open-form="group-form-card">+ New group</button>
+        </div>
+
+        <form class="card form-card hidden" id="group-form-card" novalidate>
+          <h3 id="group-form-title">Create a study group</h3>
+          <input type="hidden" id="group-id" />
+          <div class="form-grid">
+            <label>Group name *<input id="group-name" required maxlength="60" placeholder="e.g. Algorithms Sprint" /></label>
+            <label>Subject *
+              <select id="group-subject" required></select>
+            </label>
+            <label class="span-2">Description *<textarea id="group-desc" required maxlength="220" rows="3" placeholder="What will you study, when and where do you meet?"></textarea></label>
+          </div>
+          <p class="form-error" id="group-error"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-form="group-form-card">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save group</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <input type="search" id="group-search" placeholder="Search groups…" aria-label="Search groups" />
+          <select id="group-filter" aria-label="Filter groups by subject"></select>
+          <label class="check"><input type="checkbox" id="group-mine" /> My groups only</label>
+        </div>
+        <div class="cards-grid" id="groups-grid"></div>
+        <p class="empty hidden" id="groups-empty">No groups match your search yet. Try another keyword — or create the first one!</p>
+      </section>
+
+      <!-- ===== RESOURCES ===== -->
+      <section class="page" id="page-resources">
+        <div class="page-head">
+          <div><h2>Study Resources</h2><p>Shared notes, slides, summaries and past exams.</p></div>
+          <button class="btn btn-primary" data-open-form="resource-form-card">+ Add resource</button>
+        </div>
+
+        <form class="card form-card hidden" id="resource-form-card" novalidate>
+          <h3 id="resource-form-title">Share a resource</h3>
+          <input type="hidden" id="resource-id" />
+          <div class="form-grid">
+            <label>Title *<input id="resource-title" required maxlength="80" placeholder="e.g. Data Structures – Full Summary" /></label>
+            <label>Subject *<select id="resource-subject" required></select></label>
+            <label>Category *
+              <select id="resource-category" required>
+                <option>Lecture Notes</option><option>Slides</option><option>Summary</option>
+                <option>Past Exam</option><option>Assignment Help</option><option>Book / PDF</option><option>Video</option>
+              </select>
+            </label>
+            <label>Link (optional)<input id="resource-link" type="url" placeholder="https://…" /></label>
+            <label class="span-2">Description *<textarea id="resource-desc" required maxlength="220" rows="3" placeholder="What does this resource cover?"></textarea></label>
+          </div>
+          <p class="form-error" id="resource-error"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-form="resource-form-card">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save resource</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <input type="search" id="resource-search" placeholder="Search resources…" aria-label="Search resources" />
+          <select id="resource-filter" aria-label="Filter resources by subject"></select>
+          <select id="resource-category-filter" aria-label="Filter resources by category">
+            <option value="">All categories</option>
+            <option>Lecture Notes</option><option>Slides</option><option>Summary</option>
+            <option>Past Exam</option><option>Assignment Help</option><option>Book / PDF</option><option>Video</option>
+          </select>
+        </div>
+        <div class="cards-grid" id="resources-grid"></div>
+        <p class="empty hidden" id="resources-empty">No resources found. Share the first one for this subject!</p>
+      </section>
+
+      <!-- ===== LOST & FOUND ===== -->
+      <section class="page" id="page-lostfound">
+        <div class="page-head">
+          <div><h2>Lost &amp; Found</h2><p>Lost something on campus? Found something? Report it here.</p></div>
+          <div class="head-actions">
+            <button class="btn btn-danger-soft" data-open-form="item-form-card" data-item-type="lost">Report lost</button>
+            <button class="btn btn-primary" data-open-form="item-form-card" data-item-type="found">Report found</button>
+          </div>
+        </div>
+
+        <form class="card form-card hidden" id="item-form-card" novalidate>
+          <h3 id="item-form-title">Report an item</h3>
+          <input type="hidden" id="item-id" />
+          <div class="form-grid">
+            <label>Type *
+              <select id="item-type" required><option value="lost">Lost</option><option value="found">Found</option></select>
+            </label>
+            <label>Item name *<input id="item-name" required maxlength="60" placeholder="e.g. Black wallet" /></label>
+            <label>Location *<input id="item-location" required maxlength="80" placeholder="e.g. Main library, 2nd floor" /></label>
+            <label>Date *<input id="item-date" type="date" required /></label>
+            <label class="span-2">Description *<textarea id="item-desc" required maxlength="220" rows="3" placeholder="Colour, brand, distinguishing marks…"></textarea></label>
+          </div>
+          <p class="form-error" id="item-error"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-form="item-form-card">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save report</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <input type="search" id="item-search" placeholder="Search items…" aria-label="Search items" />
+          <select id="item-filter" aria-label="Filter items by type">
+            <option value="">Lost + Found</option><option value="lost">Lost only</option><option value="found">Found only</option>
+          </select>
+          <label class="check"><input type="checkbox" id="item-open" /> Open only</label>
+        </div>
+        <div class="cards-grid" id="items-grid"></div>
+        <p class="empty hidden" id="items-empty">Nothing here matches. Good news — or try a different search.</p>
+      </section>
+
+      <!-- ===== EVENTS ===== -->
+      <section class="page" id="page-events">
+        <div class="page-head">
+          <div><h2>University Events</h2><p>Workshops, talks, competitions and club activities.</p></div>
+          <button class="btn btn-primary" data-open-form="event-form-card">+ New event</button>
+        </div>
+
+        <form class="card form-card hidden" id="event-form-card" novalidate>
+          <h3 id="event-form-title">Create an event</h3>
+          <input type="hidden" id="event-id" />
+          <div class="form-grid">
+            <label>Event title *<input id="event-title" required maxlength="80" placeholder="e.g. AI in Healthcare Talk" /></label>
+            <label>Category *
+              <select id="event-category" required>
+                <option>Workshop</option><option>Talk</option><option>Competition</option>
+                <option>Club</option><option>Sports</option><option>Career</option><option>Social</option>
+              </select>
+            </label>
+            <label>Date *<input id="event-date" type="date" required /></label>
+            <label>Time *<input id="event-time" type="time" required /></label>
+            <label>Location *<input id="event-location" required maxlength="80" placeholder="e.g. Hall B, Engineering Building" /></label>
+            <label>Seats (optional)<input id="event-seats" type="number" min="1" max="10000" placeholder="e.g. 120" /></label>
+            <label class="span-2">Description *<textarea id="event-desc" required maxlength="260" rows="3" placeholder="What is this event about? Who should attend?"></textarea></label>
+          </div>
+          <p class="form-error" id="event-error"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-form="event-form-card">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save event</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <input type="search" id="event-search" placeholder="Search events…" aria-label="Search events" />
+          <select id="event-filter" aria-label="Filter events by category">
+            <option value="">All categories</option>
+            <option>Workshop</option><option>Talk</option><option>Competition</option>
+            <option>Club</option><option>Sports</option><option>Career</option><option>Social</option>
+          </select>
+          <label class="check"><input type="checkbox" id="event-registered" /> Registered only</label>
+        </div>
+        <div class="cards-grid" id="events-grid"></div>
+        <p class="empty hidden" id="events-empty">No upcoming events match your search.</p>
+      </section>
+
+      <!-- ===== PROFILE ===== -->
+      <section class="page" id="page-profile">
+        <div class="page-head">
+          <div><h2>My Profile</h2><p>Your student information on UniHub.</p></div>
+          <button class="btn btn-primary" id="edit-profile-btn">✎ Edit profile</button>
+        </div>
+
+        <div class="profile-grid">
+          <div class="card profile-card">
+            <div class="avatar avatar-xl" id="profile-avatar">AS</div>
+            <h3 id="profile-name"></h3>
+            <p class="muted" id="profile-headline"></p>
+            <div class="profile-stats" id="profile-stats"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Student information</h3></div>
+            <dl class="info-list" id="profile-info"></dl>
+          </div>
+        </div>
+
+        <form class="card form-card hidden" id="profile-form-card" novalidate>
+          <h3>Edit profile</h3>
+          <div class="form-grid">
+            <label>Full name *<input id="profile-input-name" required maxlength="60" /></label>
+            <label>Email *<input id="profile-input-email" type="email" required maxlength="80" /></label>
+            <label>University *<input id="profile-input-university" required maxlength="80" /></label>
+            <label>Faculty *<input id="profile-input-faculty" required maxlength="80" /></label>
+            <label>Department *<input id="profile-input-department" required maxlength="80" /></label>
+            <label>Academic year *
+              <select id="profile-input-year" required>
+                <option>Year 1</option><option>Year 2</option><option>Year 3</option>
+                <option>Year 4</option><option>Year 5</option><option>Postgraduate</option>
+              </select>
+            </label>
+            <label>Student ID<input id="profile-input-id" maxlength="30" /></label>
+            <label>Phone<input id="profile-input-phone" maxlength="30" /></label>
+            <label class="span-2">Bio<textarea id="profile-input-bio" maxlength="220" rows="3"></textarea></label>
+          </div>
+          <p class="form-error" id="profile-error"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-form="profile-form-card">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save profile</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">UniHub – University Student Hub · Built with HTML, CSS &amp; Vanilla JavaScript · Data is saved in your browser (LocalStorage)</footer>
+    </main>
+  </div>
+
+  <!-- Toast + confirm dialog -->
+  <div class="toast hidden" id="toast" role="status"></div>
+  <div class="modal hidden" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirm-title">Are you sure?</h3>
+      <p id="confirm-text"></p>
+      <div class="form-actions">
+        <button class="btn btn-outline" id="confirm-cancel">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok">Yes, continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
